@@ -1,0 +1,102 @@
+core.className = 'core';
+
+            again();
+        }
+    };
+
+    u.onerror = () => {
+
+        if (s === session && active) {
+
+            active = false;
+
+            core.className = 'core';
+
+            statusEl.textContent =
+                'Ovoz sozlamalarini tekshiring.';
+        }
+    };
+
+    speechSynthesis.speak(u);
+}
+
+function think(text) {
+
+    const q = text.toLowerCase()
+        .replace(/[ʻ‘’ʼ`]/g, "'")
+        .trim();
+
+    if (q.includes('jarvis stop') ||
+        q.includes("to'xtat")) {
+
+        stopJarvis();
+
+        return 'Suhbat to‘xtatildi.';
+    }
+
+    if (q.includes('ismim nima')) {
+
+        return localStorage.getItem('name')
+            ? 'Ismingiz ' +
+              localStorage.getItem('name')
+            : 'Ismingizni hali bilmayman.';
+    }
+
+    if (q.includes('ismim ')) {
+
+        const n = text.slice(
+            q.indexOf('ismim ') + 6
+        ).trim();
+
+        localStorage.setItem('name', n);
+
+        return 'Tanishganimdan xursandman, ' + n;
+    }
+
+    if (q.includes('salom')) {
+        return 'Salom, janob!';
+    }
+
+    if (q === 'jarvis') {
+        return 'Labbay, janob!';
+    }
+
+    if (q.includes('qalaysan')) {
+        return 'Barcha tizimlar yaxshi ishlamoqda.';
+    }
+
+    if (q.includes('kimsan')) {
+        return 'Men JARVIS, sizning yordamchingizman.';
+    }
+
+    if (q.includes('soat')) {
+
+        return 'Hozir soat ' +
+            new Date().toLocaleTimeString(
+                'uz-UZ',
+                {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }
+            );
+    }
+
+    if (q.includes('sana')) {
+
+        return 'Bugungi sana ' +
+            new Date().toLocaleDateString(
+                'uz-UZ'
+            );
+    }
+
+    if (q.includes('rahmat')) {
+        return 'Har doim xizmatingizdaman.';
+    }
+
+    return 'Bu savolga javob berish uchun AI modelini ulash kerak.';
+}
+
+</script>
+
+</body>
+</html>
