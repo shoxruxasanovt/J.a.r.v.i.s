@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+
+<style>
+body {
+  background: #020b18;
+  color: #00d9ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 25px;
+}
+h1 {
+  letter-spacing: 8px;
+  font-size: 36px;
+}
+.core {
+  width: 155px;
+  height: 155px;
+  margin: 40px auto;
+  border: 5px solid #00d9ff;
+  border-radius: 50%;
+  box-shadow: 0 0 40px #00d9ff,
+              inset 0 0 30px #00d9ff;
+  animation: pulse 2s infinite;
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+}
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+button {
+  background: #062b40;
+  color: #00d9ff;
+  border: 1px solid #00d9ff;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 5px;
+}
+input {
+  width: 85%;
+  padding: 14px;
+  background: #081b30;
+  color: white;
+  border: 1px solid #00d9ff;
+  border-radius: 10px;
+  font-size: 16px;
+}
+#answer {
+  padding: 20px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<h1>JARVIS</h1>
+<p>SYSTEM ONLINE • V1.0</p>
+
+<div class="core">◉</div>
+
+<p id="answer">
+Salom, janob! Sizni tinglayapman.
+</p>
+
+<button onclick="listen()">🎙 Gapirish</button>
+
+<br><br>
+
+<input id="message" placeholder="Xabar yozing...">
+
+<button onclick="send()">Yuborish</button>
+
+<script>
+
+function speak(text) {
+  document.getElementById("answer").textContent = text;
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.lang = "uz-UZ";
+    voice.rate = 0.9;
+    voice.pitch = 0.8;
+    speechSynthesis.speak(voice);
+  }
+}
+
+function think(text) {
+  let q = text.toLowerCase();
+
+  if (q.includes("ismim ")) {
+    let name = text.slice(q.indexOf("ismim ") + 6).trim();
+    localStorage.setItem("name", name);
+    return "Tanishganimdan xursandman, " + name;
+  }
+
+  if (q.includes("ismim")) {
+    return localStorage.getItem("name")
+       "Ismingizni hali bilmayman.";
+  }
+
+  if (q.includes("salom")) {
+    return "Salom, janob! Qanday yordam beray?";
+  }
+
+  if (q.includes("soat")) {
+    return "Hozir soat " +
+      new Date().toLocaleTimeString("uz-UZ");
+  }
+
+  if (q.includes("kimsan")) {
+    return "Men JARVIS, sizning virtual yordamchingizman.";
+  }
+
+  if (q.includes("qalaysan")) {
+    return "Barcha tizimlar ishlamoqda, janob.";
+  }
+
+  if (q.includes("rahmat")) {
+    return "Har doim xizmatingizdaman.";
+  }
+
+  return "Bu savolga javob berish uchun menga AI modeli ulanishi kerak.";
+}
+
+function send() {
+  let input = document.getElementById("message");
+  if (!input.value.trim()) return;
+  speak(think(input.value.trim()));
+  input.value = "";
+}
+
+function listen() {
+  const Recognition =
+    window.SpeechRecognition 
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    alert("Ovozli tanish ishlamadi. Xabar yozib ko‘ring.");
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "uz-UZ";
+
+  recognition.onstart = function() {
+    document.getElementById("answer").textContent =
+      "Sizni tinglayapman...";
+  };
+
+  recognition.onresult = function(event) {
+    let text = event.results[0][0].transcript;
+    speak(think(text));
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("answer").textContent =
+      "Mikrofon yoki til sozlamalarini tekshiring.";
+  };
+
+  recognition.start();
+}
+
+</script>
+</body>
+  </html>
